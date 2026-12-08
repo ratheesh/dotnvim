@@ -411,7 +411,12 @@ return {
             if cmp.snippet_active() then return cmp.snippet_forward() end
           end,
           "select_next",
-          "show",     -- trigger completion when words before cursor
+          function(cmp)
+            local line, col = unpack(vim.api.nvim_win_get_cursor(0))
+            if col > 0 and vim.api.nvim_buf_get_lines(0, line - 1, line, true)[1]:sub(col, col):match("%S)") then
+              return cmp.show()
+            end
+          end,
           "fallback",
         },
 
