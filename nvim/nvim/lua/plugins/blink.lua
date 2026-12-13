@@ -397,7 +397,17 @@ return {
 
         ["<C-space>"] = { "show", "show_documentation", "hide_documentation" },
         ["<C-e>"]     = { "hide", "fallback" },
-        ["<BS>"]      = { "show", "fallback" },
+        ["<BS>"]      = {
+          function(cmp)
+            vim.schedule(function()
+              local line, col = unpack(vim.api.nvim_win_get_cursor(0))
+              local before = vim.api.nvim_buf_get_lines(0, line - 1, line, true)[1]:sub(1, col)
+              if not cmp.is_visible() and before:match("[%w_]$") then cmp.show() end
+            end)
+          end,
+          "fallback",
+        },
+
 
         -- scroll docs (mirrors cmp.lua <C-d>/<C-u>)
         ["<C-d>"] = { "scroll_documentation_down", "fallback" },
