@@ -205,4 +205,7 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+-- Emacs style x-stretch-cursor: cover the full width of tabs and wide characters
+require("util.stretch_cursor").setup()
+
 -- End of File
