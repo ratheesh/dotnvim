@@ -5,7 +5,7 @@
 return {
   {
     "saghen/blink.cmp",
-    enabled = true,
+    enabled = false,
     version = '1.*',
     event = { "InsertEnter", "CmdlineEnter" },
 

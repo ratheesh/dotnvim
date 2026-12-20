@@ -4,7 +4,7 @@
 
 local M = {
   "hrsh7th/nvim-cmp",
-  enabled = false,
+  enabled = true,
   event = { "InsertEnter", "CmdlineEnter" },
 
   dependencies = {
@@ -21,7 +21,7 @@ local M = {
     { "davidsierradz/cmp-conventionalcommits", ft = "gitcommit" },
     "hrsh7th/cmp-cmdline",
     "dmitmel/cmp-cmdline-history",
-    "fang2hou/copilot-cmp",
+    "zbirenbaum/copilot-cmp",
     "xzbdmw/colorful-menu.nvim",
   },
 }

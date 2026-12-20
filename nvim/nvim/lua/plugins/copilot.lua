@@ -28,6 +28,12 @@ return {
     event = "BufReadPost",
     config = function()
       if not pcall(require, "cmp") then return end
+      local source = require("copilot_cmp.source")
+      source.is_available = function(self)
+        if self.client.name ~= "copilot" or self.client:is_stopped() then return false end
+        local get_clients = vim.lsp.get_clients or vim.lsp.get_active_clients
+        return next(get_clients({ bufnr = vim.api.nvim_get_current_buf(), id = self.client.id })) ~= nil
+      end
       require("copilot_cmp").setup()
     end,
   },
